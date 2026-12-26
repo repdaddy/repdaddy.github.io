@@ -13,13 +13,19 @@
 :root{color-scheme:dark;--chili:#ff5c1f;--floor:#0f0c0a;--ink:#29130a;--cream:#fff6ec}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--floor);color:var(--cream);font:17px/1.55 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
-:root[lang=en] body [lang=de]:not(nav a),:root[lang=de] body [lang=en]:not(nav a){display:none}
+.pick{position:relative;display:inline-flex;align-items:center}.pick svg{position:absolute;left:13px;width:18px;pointer-events:none}.pick select{appearance:none;font:inherit;font-size:16px;font-weight:600;color:inherit;border:0;border-radius:99px;min-height:44px;padding:0 34px 0 39px;cursor:pointer;field-sizing:content;max-width:min(260px,48vw);text-overflow:ellipsis}.pick::after{content:"";position:absolute;right:16px;top:17px;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;pointer-events:none}.pick option{color:#1e1713;background:#fff}.wait body{visibility:hidden}
+.pick select{background:var(--ink);color:var(--cream)}.pick{color:var(--cream)}
 h1,h2{font-weight:900;font-stretch:expanded;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(36px,5.4vw,64px)}
-h1[lang=de]{font-size:clamp(24px,3.3vw,42px)}
+/* --long is the length of the longest word, set by site.js, so that no word is cut. */
+h1{font-size:clamp(24px,min(5.4vw,min(530px,41vw)/(var(--long,9)*.74)),64px)}
+h1,h2,dt{overflow-wrap:break-word}
+:lang(ja) :is(h1,h2,p,dt,dd,li){word-break:auto-phrase}
+:lang(ko){word-break:keep-all}
 h2{font-size:clamp(28px,3.6vw,44px)}
 p{margin:16px 0 0;max-width:34em}
-img{display:block;width:100%;height:auto}
+/* One picture per language holds four phone screens of 640 × 1391 and the watch of 422 × 436 side by side. */
+.shot{aspect-ratio:640/1391;background:var(--shots,url(en.webp)) calc(var(--n)*27.327%) 0/465.94% auto no-repeat}
+.case .shot{aspect-ratio:422/436;background-position:100% 0;background-size:706.64% auto}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--cream);outline-offset:3px}
 .band{padding-inline:max(5vw,20px)}
@@ -27,8 +33,6 @@ a{color:inherit}
 header{background:linear-gradient(#ff8f33,#f0480f);color:var(--ink);overflow:clip}
 nav{display:flex;align-items:center;gap:8px;padding-block:18px;font-weight:700}
 nav b{font-size:20px;font-weight:900;font-stretch:expanded;margin-right:auto}
-nav a{padding:9px 16px;border-radius:99px;text-decoration:none;font-size:15px}
-nav a[aria-current]{background:var(--ink);color:var(--cream)}
 .hero{display:grid;grid-template-columns:1fr 1.05fr;gap:4vw;align-items:center}
 .hero p{font-size:20px;line-height:1.45;max-width:23em}
 .get{text-decoration:none;display:inline-block;margin-top:26px;padding:13px 22px;border-radius:99px;background:var(--ink);color:var(--cream);font-weight:700}
@@ -53,7 +57,7 @@ footer{padding-block:36px;font-size:15px;color:#c9bbb0}
 footer p{margin:0 0 14px}
 footer a{display:inline-block;padding:8px 18px 8px 0}
 @media(max-width:760px){
-h1[lang=de]{font-size:clamp(24px,7.7vw,48px)}
+h1{font-size:clamp(22px,min(11vw,88vw/(var(--long,9)*.74)),56px)}
 .hero{grid-template-columns:1fr;gap:20px}
 .art{height:min(108vw,560px)}
 .row,.row:nth-child(even),.watch .row{grid-template-columns:1fr;gap:32px}
@@ -62,48 +66,37 @@ h1[lang=de]{font-size:clamp(24px,7.7vw,48px)}
 }
 @media(max-width:350px){.data dl{grid-template-columns:1fr}}
 </style>
+<script src="site.js" data-title="title" defer></script>
 </head>
 <body>
 <header class="band"><div class="in">
-<nav aria-label="Language / Sprache"><b>RepDaddy</b><a href="#en" lang="en">English</a><a href="#de" lang="de">Deutsch</a></nav>
+<nav><b>RepDaddy</b><label class="pick"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><select aria-label="Language"></select></label></nav>
 <div class="hero"><div>
-<h1 lang="en">The gym log with a moustache</h1><h1 lang="de">Das Trainingstagebuch mit Schnurrbart</h1>
-<p lang="en">Track your sets, follow your plan and watch your numbers grow. Daddy brings the bad jokes. You can switch them off.</p><p lang="de">Notiere deine Sätze, folge deinem Plan und sieh zu, wie deine Zahlen wachsen. Daddy bringt die schlechten Witze mit. Die kannst du ausschalten.</p>
-<a class="get" href="https://apps.apple.com/app/id6850836669"><span lang="en">Get it on the App Store</span><span lang="de">Im App Store laden</span></a>
-</div><div class="art"><svg viewBox="100 100 824 824" aria-hidden="true"><circle cx="512" cy="512" r="392" fill="#FFF6EC"/><clipPath id="c"><circle cx="512" cy="512" r="392"/></clipPath><path clip-path="url(#c)" d="M700 100Q900 500 560 920L1000 1000V100Z" fill="#f3dcc6"/><path fill="#C92F06" d="M208 296Q512 190 816 296Q850 338 868 382Q512 266 156 382Q174 338 208 296Z"/><g transform="translate(0 90)" fill="#2A1710"><path d="M300 318H492Q512 306 532 318H724Q740 318 738 336C732 410 704 452 640 452C580 452 552 412 540 366Q512 350 484 366C472 412 444 452 384 452C320 452 292 410 286 336Q284 318 300 318Z"/><path d="M512 532C474 488 402 494 372 542C354 570 326 572 304 556C314 622 390 648 448 626C482 613 504 592 512 570C520 592 542 613 576 626C634 648 710 622 720 556C698 572 670 570 652 542C622 494 550 488 512 532Z"/></g></svg><div class="phone"><img lang="en" src="en-live.webp" width="640" height="1391" alt="A running workout with sets, weights and the rest timer"><img lang="de" src="de-live.webp" width="640" height="1391" alt="Ein laufendes Training mit Sätzen, Gewichten und Pausentimer"></div></div></div>
+<h1 data-t="h1">The gym log with a moustache</h1>
+<p data-t="intro">Track your sets, follow your plan and watch your numbers grow. Daddy brings the bad jokes. You can switch them off.</p>
+<a class="get" href="https://apps.apple.com/app/id6850836669"><span data-t="get">Get it on the App Store</span></a>
+</div><div class="art"><svg viewBox="100 100 824 824" aria-hidden="true"><circle cx="512" cy="512" r="392" fill="#FFF6EC"/><clipPath id="c"><circle cx="512" cy="512" r="392"/></clipPath><path clip-path="url(#c)" d="M700 100Q900 500 560 920L1000 1000V100Z" fill="#f3dcc6"/><path fill="#C92F06" d="M208 296Q512 190 816 296Q850 338 868 382Q512 266 156 382Q174 338 208 296Z"/><g transform="translate(0 90)" fill="#2A1710"><path d="M300 318H492Q512 306 532 318H724Q740 318 738 336C732 410 704 452 640 452C580 452 552 412 540 366Q512 350 484 366C472 412 444 452 384 452C320 452 292 410 286 336Q284 318 300 318Z"/><path d="M512 532C474 488 402 494 372 542C354 570 326 572 304 556C314 622 390 648 448 626C482 613 504 592 512 570C520 592 542 613 576 626C634 648 710 622 720 556C698 572 670 570 652 542C622 494 550 488 512 532Z"/></g></svg><div class="phone"><div class="shot" style="--n:0" role="img" data-alt="altLive" aria-label="altLive"></div></div></div></div>
 </div></header>
 <main>
-<div class="band"><div class="in"><section class="row"><div class="phone"><img lang="en" src="en-exercise.webp" width="640" height="1391" alt="Chest fly animation with the muscles it trains" loading="lazy"><img lang="de" src="de-exercise.webp" width="640" height="1391" alt="Animation der Butterfly-Maschine mit den trainierten Muskeln" loading="lazy"></div><div><h2 lang="en">Daddy shows you how</h2><h2 lang="de">Daddy macht es vor</h2><p lang="en">Every exercise has an animation, its muscles and its own history. Two machines that look the same but feel different keep separate records.</p><p lang="de">Jede Übung hat eine Animation, ihre Muskeln und ihren eigenen Verlauf. Zwei Maschinen, die gleich aussehen und sich anders anfühlen, behalten getrennte Rekorde.</p><ul lang="en"><li>Records and charts for each exercise</li><li>Superset, warm-up, drop set and RPE</li><li>Plate calculator</li></ul><ul lang="de"><li>Rekorde und Kurven für jede Übung</li><li>Supersatz, Aufwärmsatz, Dropsatz und RPE</li><li>Scheibenrechner</li></ul></div></section><section class="row"><div class="phone"><img lang="en" src="en-trainer.webp" width="640" height="1391" alt="Trainer Daddy asks for goal, level and days" loading="lazy"><img lang="de" src="de-trainer.webp" width="640" height="1391" alt="Trainer Daddy fragt nach Ziel, Niveau und Tagen" loading="lazy"></div><div><h2 lang="en">A plan that fits your week</h2><h2 lang="de">Ein Plan, der in deine Woche passt</h2><p lang="en">Tell Trainer Daddy your goal, your days and your equipment, and he writes the plan. Or build your own routines.</p><p lang="de">Sag Trainer Daddy Ziel, Tage und Geräte, und er schreibt den Plan. Oder bau dir deine eigenen Routinen.</p><ul lang="en"><li>Ready-made programs to start with</li><li>Routines sorted into folders</li><li>Take changes over after a workout</li></ul><ul lang="de"><li>Fertige Programme zum Loslegen</li><li>Routinen in Ordnern sortiert</li><li>Änderungen nach dem Training übernehmen</li></ul></div></section><section class="row"><div class="phone"><img lang="en" src="en-statistics.webp" width="640" height="1391" alt="Body map with the muscles trained in the last 7 days" loading="lazy"><img lang="de" src="de-statistics.webp" width="640" height="1391" alt="Körperkarte mit den Muskeln der letzten 7 Tage" loading="lazy"></div><div><h2 lang="en">See what you skipped</h2><h2 lang="de">Sieh, was du ausgelassen hast</h2><p lang="en">The body map shows what you trained and what you forgot. Leg day, for example.</p><p lang="de">Die Körperkarte zeigt, was du trainiert und was du vergessen hast. Den Beintag zum Beispiel.</p><ul lang="en"><li>Sets per muscle, week by week</li><li>Monthly report and year in review</li><li>Measures and progress photos</li></ul><ul lang="de"><li>Sätze pro Muskel, Woche für Woche</li><li>Monatsbericht und Jahresrückblick</li><li>Maße und Fortschrittsfotos</li></ul></div></section></div></div>
+<div class="band"><div class="in"><section class="row"><div class="phone"><div class="shot" style="--n:1" role="img" data-alt="altExercise" aria-label="altExercise"></div></div><div><h2 data-t="exerciseH">Daddy shows you how</h2><p data-t="exercise">Every exercise has an animation, its muscles and its own history. Two machines that look the same but feel different keep separate records.</p><ul><li data-t="exercise1">Records and charts for each exercise</li><li data-t="exercise2">Superset, warm-up, drop set and RPE</li><li data-t="exercise3">Plate calculator</li></ul></div></section><section class="row"><div class="phone"><div class="shot" style="--n:2" role="img" data-alt="altPlan" aria-label="altPlan"></div></div><div><h2 data-t="planH">A plan that fits your week</h2><p data-t="plan">Tell Trainer Daddy your goal, your days and your equipment, and he writes the plan. Or build your own routines.</p><ul><li data-t="plan1">Ready-made programs to start with</li><li data-t="plan2">Routines sorted into folders</li><li data-t="plan3">Take changes over after a workout</li></ul></div></section><section class="row"><div class="phone"><div class="shot" style="--n:3" role="img" data-alt="altStats" aria-label="altStats"></div></div><div><h2 data-t="statsH">See what you skipped</h2><p data-t="stats">The body map shows what you trained and what you forgot. Leg day, for example.</p><ul><li data-t="stats1">Sets per muscle, week by week</li><li data-t="stats2">Monthly report and year in review</li><li data-t="stats3">Measures and progress photos</li></ul></div></section></div></div>
 <div class="band watch"><div class="in"><section class="row"><div>
-<h2 lang="en">Leave the iPhone in the locker</h2><h2 lang="de">Lass das iPhone im Spind</h2>
-<p lang="en">The Apple Watch app runs the whole workout. When both are with you, both show the same workout.</p><p lang="de">Die Apple-Watch-App begleitet das ganze Training. Hast du beide dabei, zeigen beide dasselbe Training.</p>
-<ul lang="en"><li>Heart rate and calories</li><li>Rest timer with your next set</li><li>Rest timer on the iPhone Lock Screen too</li></ul><ul lang="de"><li>Puls und Kalorien</li><li>Pausentimer mit deinem nächsten Satz</li><li>Pausentimer auch auf dem iPhone-Sperrbildschirm</li></ul>
-</div><div class="case"><img lang="en" src="en-watch.webp" width="422" height="436" alt="Rest timer on the Apple Watch with the next set" loading="lazy"><img lang="de" src="de-watch.webp" width="422" height="436" alt="Pausentimer auf der Apple Watch mit dem nächsten Satz" loading="lazy"></div></section></div></div>
+<h2 data-t="watchH">Leave the iPhone in the locker</h2>
+<p data-t="watch">The Apple Watch app runs the whole workout. When both are with you, both show the same workout.</p>
+<ul><li data-t="watch1">Heart rate and calories</li><li data-t="watch2">Rest timer with your next set</li><li data-t="watch3">Rest timer on the iPhone Lock Screen too</li></ul>
+</div><div class="case"><div class="shot" style="--n:4" role="img" data-alt="altWatch" aria-label="altWatch"></div></div></section></div></div>
 <div class="band data"><div class="in">
-<h2 lang="en">What you lift is nobody’s business</h2><h2 lang="de">Was du hebst, geht niemanden etwas an</h2>
+<h2 data-t="dataH">What you lift is nobody’s business</h2>
 <dl>
-<div><dt><span lang="en">No account</span><span lang="de">Kein Konto</span></dt><dd><span lang="en">Open the app and lift.</span><span lang="de">App öffnen und los.</span></dd></div>
-<div><dt><span lang="en">No ads, no subscription</span><span lang="de">Keine Werbung, kein Abo</span></dt><dd><span lang="en">Every feature is included.</span><span lang="de">Alle Funktionen sind dabei.</span></dd></div>
-<div><dt><span lang="en">No tracking</span><span lang="de">Kein Tracking</span></dt><dd><span lang="en">Nothing is sent to the developer.</span><span lang="de">Der Entwickler bekommt nichts.</span></dd></div>
-<div><dt><span lang="en">Works offline</span><span lang="de">Geht ohne Internet</span></dt><dd><span lang="en">Even in the deepest basement gym. Export as CSV any time.</span><span lang="de">Auch im tiefsten Kellerstudio. Export als CSV jederzeit.</span></dd></div>
+<div><dt><span data-t="account">No account</span></dt><dd><span data-t="accountText">Open the app and lift.</span></dd></div>
+<div><dt><span data-t="ads">No ads, no subscription</span></dt><dd><span data-t="adsText">Every feature is included.</span></dd></div>
+<div><dt><span data-t="tracking">No tracking</span></dt><dd><span data-t="trackingText">Nothing is sent to the developer.</span></dd></div>
+<div><dt><span data-t="offline">Works offline</span></dt><dd><span data-t="offlineText">Even in the deepest basement gym. Export as CSV any time.</span></dd></div>
 </dl></div></div>
 </main>
 <footer class="band"><div class="in">
-<p lang="en">RepDaddy is no medical advice. If something hurts, stop and see a doctor. Daddy’s orders.</p><p lang="de">RepDaddy ist keine medizinische Beratung. Wenn etwas wehtut, hör auf und geh zum Arzt. Befehl von Daddy.</p>
-<a href="privacy/#en" lang="en">Privacy and support</a><a href="privacy/#de" lang="de">Datenschutz und Hilfe</a><a href="impressum/#en" lang="en">Legal notice</a><a href="impressum/#de" lang="de">Impressum</a><a href="mailto:repdaddyapp@gmail.com">repdaddyapp@gmail.com</a>
+<p data-t="medical">RepDaddy is no medical advice. If something hurts, stop and see a doctor. Daddy’s orders.</p>
+<a href="privacy/" data-t="privacyLink">Privacy and support</a><a href="impressum/" data-t="legalH">Legal notice</a><a href="mailto:repdaddyapp@gmail.com">repdaddyapp@gmail.com</a>
 </div></footer>
-<script>
-const titles = { en: "RepDaddy, the gym log with a moustache", de: "RepDaddy, das Trainingstagebuch mit Schnurrbart" }
-function show() {
-  const wanted = location.hash.slice(1) || navigator.language.slice(0, 2)
-  const lang = wanted === "de" ? "de" : "en"
-  document.documentElement.lang = lang
-  document.title = titles[lang]
-  for (const a of document.querySelectorAll("nav a"))
-    a.lang === lang ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")
-}
-addEventListener("hashchange", show)
-show()
-</script>
+
 </body>
 </html>
